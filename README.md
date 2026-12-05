@@ -10,18 +10,20 @@ di satu posisi tetap. Desain: 3 sesi (S1 pagi ~09:49, S2 siang ~12:48, S3 sore ~
 |---|---|
 | `01_pengukuran/` | Skrip PowerShell (`titik.ps1`, `rssi.ps1`, `cek_link.ps1`, `konversi.ps1`), capture mentah `S*_*.pcapng`, `rssi_log.csv` dan `throughput.csv` mentah, `screenshot/` (Ookla + Wireshark) |
 | `02_csv/` | CSV hasil `konversi.ps1`, input notebook (20 file). **Tidak ada di GitHub** (terlalu besar), data mentah dibagikan terpisah (lihat `03_analisis/qr-drive.png` atau tanyakan pemilik repo) |
-| `03_analisis/` | `analisis_qos_fixed.ipynb` (notebook final), `summary.csv`, `ping_detail.csv`, grafik `fig1..fig8`, poster final |
-| `04_topologi/` | `Topologi_Perpus_Unsri_InterVLAN.pkt` (Packet Tracer), gambar topologi, `buat_topologi_poster.py` |
+| `03_analisis/` | `analisis_qos_fixed.ipynb` (notebook final), `summary.csv`, `ping_detail.csv`, grafik `fig1..fig8`, poster final (`poster_final_a4.png` dan `.pdf`, ukuran A4) |
+| `04_topologi/` | `Topologi_Perpus_Unsri_InterVLAN.pkt` (Packet Tracer), gambar topologi (`topologi_pt_english.png` dipakai di poster), `buat_topologi_poster.py` |
 | `05_referensi/` | Contoh dan bahan dari dosen |
 | `arsip_lama/` | Hasil lama (**angkanya salah**, jangan dipakai), latihan, draft poster |
 
-> **Isi repo ini** hanya kode, hasil analisis, grafik, poster, dan topologi. Tidak ikut di GitHub: capture `*.pcapng` (ratusan MB), `02_csv/`, `05_referensi/`, dan `arsip_lama/`.`n`n## Alur kerja
+> **Isi repo ini** hanya kode, hasil analisis, grafik, poster, dan topologi. Tidak ikut di GitHub: capture `*.pcapng` (ratusan MB), `02_csv/`, `05_referensi/`, dan `arsip_lama/`.
+
+## Alur kerja
 
 1. **Ukur:** `01_pengukuran/titik.ps1` per titik (ping gateway + 8.8.8.8, RSSI tiap detik), Wireshark merekam ke `S*_*.pcapng`.
 2. **Konversi:** `01_pengukuran/konversi.ps1` mengubah pcapng menjadi `*_icmp.csv` dan `*_traffic.csv` (butuh `D:\wireshark\tshark.exe`).
    Pindahkan hasilnya ke `02_csv/`.
 3. **Analisis:** upload isi `02_csv/` ke Colab, jalankan `03_analisis/analisis_qos_fixed.ipynb` (Run all). Hasil: `summary.csv` + grafik.
-4. **Poster:** pakai grafik dari `03_analisis/` dan `04_topologi/topologi_perpus_unsri_poster.png`.
+4. **Poster:** pakai `fig3_scorecard.png` dan `fig4_load_effect.png` dari `03_analisis/`, serta `04_topologi/topologi_pt_english.png`. Hasil akhir: `03_analisis/poster_final_a4.png` / `.pdf`.
 
 ## Catatan penting
 
