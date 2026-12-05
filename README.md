@@ -83,19 +83,24 @@ Isi `analisis/grafik/`:
    ```
    `.\cek_link.ps1` membantu mencari link unduhan yang tidak diblokir di jaringan itu (pakai dengan `-Url <link>`).
 2. **Konversi:** `.\konversi.ps1` mengubah semua `S*.pcapng` di folder itu menjadi `*_icmp.csv` dan `*_traffic.csv`. Butuh `tshark`; ubah path-nya di baris 2 skrip (`D:\wireshark\tshark.exe`).
-3. **Analisis:** buka notebook di Colab, upload CSV (`*_icmp.csv`, `*_traffic.csv`, `rssi_log.csv`, `throughput.csv`), lalu *Run all*. Hasilnya `summary.csv`, `ping_detail.csv`, dan `fig1` sampai `fig8`.
+3. **Analisis:** buka notebook di Colab, upload CSV (`*_icmp.csv`, `*_traffic.csv`, `rssi_log.csv`, `throughput.csv`; sudah tersedia di folder `CSV/` di Drive, lihat bagian Data mentah), lalu *Run all*. Hasilnya `summary.csv`, `ping_detail.csv`, dan `fig1` sampai `fig8`.
 
    [![Buka di Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/XPPawto/library-wifi-qos-data/blob/main/analisis/analisis_qos_fixed.ipynb)
 
 ## Data mentah
 
-Capture `*.pcapng` (ratusan MB) dan CSV hasil konversi terlalu besar untuk GitHub, jadi dibagikan lewat Google Drive:
+CSV hasil konversi (input notebook, total ±70 MB) tidak ikut di GitHub, jadi dibagikan lewat Google Drive:
 
 **[Folder Google Drive data mentah](https://drive.google.com/drive/folders/1jyOkW73MgmNATk7dyiuT1sUwDLbx0dcU?usp=sharing)** atau scan:
 
 <img src="pengukuran/qr-drive.png" alt="QR ke folder Google Drive data mentah" width="140">
 
-Repo ini hanya berisi kode, hasil analisis, grafik, poster, dan topologi.
+Isi folder Drive:
+
+- `CSV/` — 20 file: `S*_*_icmp.csv`, `S*_*_traffic.csv`, `rssi_log.csv`, `throughput.csv`
+- `Script/` — salinan 4 skrip pengukuran (sama dengan folder `pengukuran/` di repo ini)
+
+Capture mentah `*.pcapng` (±1,5 GB) tidak diunggah, hanya ada di komputer penyusun. Repo ini hanya berisi kode, hasil analisis, grafik, poster, dan topologi.
 
 ## Topologi (Cisco Packet Tracer)
 
