@@ -1,0 +1,12 @@
+﻿# Data mentah besar (batas GitHub 100 MB) - bagikan lewat Google Drive
+*.pcapng
+02_csv/
+
+# Materi dosen, arsip hasil lama (angkanya salah), draft
+05_referensi/
+arsip_lama/
+
+# Lain-lain
+__pycache__/
+.ipynb_checkpoints/
+*.zip
