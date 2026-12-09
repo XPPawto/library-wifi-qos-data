@@ -11,7 +11,7 @@ Pengukuran *Quality of Service* (latency, jitter, packet loss, throughput, dan k
 <p align="center">
   <a href="poster/poster_qos_a4.pdf"><b>Poster (PDF, A4)</b></a> ·
   <a href="poster/poster_qos_a4.png">PNG resolusi tinggi</a> ·
-  <a href="https://kommodo.ai/i/AkgkfavRq7nZuOtoiPiL">Lihat di Kommodo</a>
+  <a href="https://comnets.ilkom.unsri.ac.id/poster/5b3dac51-fb93-4720-ae99-37a944cc103f">Lihat di Comnets</a>
 </p>
 
 ## Apa yang diukur?
