@@ -9,8 +9,10 @@ Pengukuran *Quality of Service* (latency, jitter, packet loss, throughput, dan k
 </p>
 
 <p align="center">
-  <a href="poster/poster_qos_a4.pdf"><b>Poster (PDF, A4)</b></a> ·
-  <a href="poster/poster_qos_a4.png">PNG resolusi tinggi</a> ·
+  <a href="poster/poster_qos_a4.pdf"><b>Poster A4 (PDF)</b></a> ·
+  <a href="poster/poster_qos_a4.png">A4 (PNG)</a> ·
+  <a href="poster/poster_qos_a3.pdf"><b>Poster A3 (PDF)</b></a> ·
+  <a href="poster/poster_qos_a3.png">A3 (PNG)</a> ·
   <a href="https://kommodo.ai/i/AkgkfavRq7nZuOtoiPiL">Lihat di Kommodo</a>
 </p>
 
@@ -28,26 +30,27 @@ Pertanyaan yang dijawab: seberapa baik QoS saat idle, berapa delay tambahan dari
 
 ## Hasil singkat
 
-Median latency ke internet (`8.8.8.8`), dalam ms. Angka dalam kurung = tambahan dibanding idle pada sesi yang sama.
+Median latency ke internet (`8.8.8.8`), dalam ms, beserta **indeks & kategori ETSI TIPHON** (rata-rata indeks Delay, Jitter, dan Packet Loss pada skala 1–4). Angka dalam kurung pada latency = tambahan dibanding idle pada sesi yang sama.
 
 | Sesi | Idle | Panggilan WhatsApp | Unduhan besar |
 |---|:---:|:---:|:---:|
-| S1 (pagi) | 28.1 | 33.6 (+5.5) | **185.1 (+157.0)** |
-| S2 (siang) | 27.0 | 31.0 (+4.0) | 38.4 (+11.4) |
-| S3 (sore) | 16.1 | 22.9 (+6.8) | 24.3 (+8.2) |
+| S1 (pagi) | 28.1 · **3.67** (Good) | 33.6 (+5.5) · **3.67** (Good) | **185.1 (+157.0) · 2.33 (Medium)** |
+| S2 (siang) | 27.0 · **3.33** (Good) | 31.0 (+4.0) · **3.33** (Good) | 38.4 (+11.4) · **3.33** (Good) |
+| S3 (sore) | 16.1 · **3.67** (Good) | 22.9 (+6.8) · **3.33** (Good) | 24.3 (+8.2) · **3.33** (Good) |
 
-- **Idle:** median latency ke internet 16–28 ms, sinyal stabil di −55 sampai −63 dBm.
-- **Panggilan WhatsApp** hanya menambah **+4 sampai +7 ms**, jadi aman dipakai di Wi-Fi ini.
-- **Unduhan besar** adalah titik lemahnya. Di S1 median latency naik ke 185 ms, jitter 122 ms, dan packet loss 4–5 %. Di S2 dan S3 unduhan yang sama hanya menambah 8–11 ms.
-- **Ping di bawah 50 ms** (gabungan 3 sesi, target `8.8.8.8`): 93 % saat idle, 79 % saat call, 57 % saat download.
+- **Idle:** median latency ke internet 16–28 ms (ETSI TIPHON *Very Good*), indeks keseluruhan **3.33–3.67 (*Good*)**, sinyal stabil di −55 sampai −63 dBm.
+- **Panggilan WhatsApp** hanya menambah **+4 sampai +7 ms**, tetap **Good** (indeks internet **3.33–3.67**, gateway **3.00–3.67** termasuk loss gateway S3 call 4% *Medium*), jadi aman dipakai di Wi-Fi ini.
+- **Unduhan besar** adalah titik lemahnya. Di S1 median latency naik ke 185 ms (*Good*), jitter 122 ms internet (*Medium*) dan 142 ms gateway (*Poor*), serta packet loss 4–5 % (*Medium*), sehingga indeks TIPHON turun ke **2.33** (internet) dan **2.00** (gateway) — kategori ***Medium***. Di S2 dan S3 unduhan yang sama hanya menambah 8–11 ms dan tetap **Good** (indeks **3.33**).
+- **Ping dalam kategori TIPHON *Very Good* (< 150 ms)** (gabungan 3 sesi, target `8.8.8.8`): **99 %** saat idle, **97 %** saat call, **78 %** saat download (di S1 download hanya 41 % yang < 150 ms).
+- **Standar penilaian (ETSI TIPHON):** Delay `< 150` / `150–300` / `300–450` / `> 450 ms`; Jitter `0` / `> 0–75` / `75–125` / `> 125 ms`; Packet Loss `0 %` / `> 0–3 %` / `> 3–15 %` / `> 15 %` (indeks 4 = *Very Good*, 3 = *Good*, 2 = *Medium*, 1 = *Poor*). Indeks gabungan: `3.8–4.0` *Very Good*, `3.0–3.79` *Good*, `2.0–2.99` *Medium*, `1.0–1.99` *Poor*. Delay menggunakan **median RTT ICMP** (kategori TIPHON tetap identik bila memakai rata-rata/mean RTT). Throughput dilaporkan terpisah karena kondisi `idle` dan `call` memang berbeban rendah secara desain.
 - **Hati-hati membaca S1:** S1 terlayani AP dan channel yang berbeda (channel 153, sedangkan S2 dan S3 channel 52), jadi selisihnya tidak bisa dipastikan hanya karena waktu. Dugaan penyebab lonjakan S1 adalah antrean yang penuh saat unduhan (*bufferbloat*), tetapi ini belum diuji.
-- **Keterbatasan:** satu posisi, satu perangkat, ±100 ping per pengukuran (1 ping hilang = 1 %). Ambang skor (latency 30/150 ms, jitter 10/60 ms, loss 2/5 %) adalah ambang sederhana yang dipilih untuk studi ini. Speedtest Ookla S3 hanya 5.4 Mbps padahal unduhan sebenarnya 62 Mbps, jadi hasil speedtest tidak dipakai sebagai ukuran kapasitas.
+- **Keterbatasan:** satu posisi, satu perangkat, ±100 ping per pengukuran (1 ping hilang = 1 %). Speedtest Ookla S3 hanya 5.4 Mbps padahal unduhan sebenarnya 62 Mbps, jadi hasil speedtest tidak dipakai sebagai ukuran kapasitas.
 
 ## Isi repo
 
 ```
 .
-├── poster/        Poster A4 (PNG + PDF)
+├── poster/        Poster A4 & A3 (PNG + PDF)
 ├── pengukuran/    Skrip pengambilan data, log mentah, screenshot
 ├── analisis/      Notebook analisis, tabel hasil, grafik
 ├── topologi/      Topologi jaringan di Cisco Packet Tracer
@@ -56,7 +59,7 @@ Median latency ke internet (`8.8.8.8`), dalam ms. Angka dalam kurung = tambahan 
 
 | Folder | Isi |
 |---|---|
-| `poster/` | `poster_qos_a4.png` dan `poster_qos_a4.pdf` (poster akhir, ukuran A4) |
+| `poster/` | `poster_qos_a4.png` / `.pdf` (A4) dan `poster_qos_a3.png` / `.pdf` (A3, siap cetak) |
 | `pengukuran/` | Skrip PowerShell: `titik.ps1` (satu titik ukur), `rssi.ps1` (log RSSI), `cek_link.ps1` (cari link unduhan yang bisa dipakai), `konversi.ps1` (pcapng → CSV). Log mentah `rssi_log.csv` dan `throughput.csv`, folder `screenshot/` (Ookla dan Wireshark), serta `qr-drive.png` (QR ke data mentah) |
 | `analisis/` | `analisis_qos_fixed.ipynb` (notebook final), `summary.csv` (ringkasan 9 pengukuran), `ping_detail.csv` (1.800 baris, satu baris per ping), dan `grafik/` (`fig1` sampai `fig8`) |
 | `topologi/` | `Topologi_Perpus_Unsri_InterVLAN.pkt` (file Packet Tracer) dan gambar topologi (lihat bagian Topologi) |
@@ -66,11 +69,11 @@ Isi `analisis/grafik/`:
 | File | Isi |
 |---|---|
 | `fig1_latency_candle.png`, `fig2_latency_timeline.png` | Sebaran dan perubahan latency per pengukuran |
-| `fig3_scorecard.png` | Scorecard QoS 9 pengukuran (hijau = baik, merah = buruk) |
+| `fig3_scorecard.png` | Scorecard QoS 9 pengukuran menurut standar **ETSI TIPHON** (+ kolom indeks TIPHON) |
 | `fig4_load_effect.png` | Efek beban: tambahan delay dan jitter dibanding idle |
 | `fig5_capacity_traffic.png` | Kapasitas dan trafik |
 | `fig6_rssi.png` | Kuat sinyal (RSSI) |
-| `fig7_ping_quality_donut.png`, `fig8_ping_quality_bars.png` | Proporsi kualitas ping (baik / sedang / buruk) |
+| `fig7_ping_quality_donut.png`, `fig8_ping_quality_bars.png` | Proporsi kualitas ping menurut kategori Delay **ETSI TIPHON** (*Very Good / Good / Medium / Poor / Lost*) |
 
 ## Cara mengulang
 
